@@ -1,5 +1,46 @@
-<div class="flex flex-col gap-6">
-  @for (post of posts; track post.slug) {
-    <app-blog-card [post]="post" />
-  }
-</div>
+<section class="py-8 sm:py-12" aria-labelledby="posts-heading">
+  <div class="flex flex-col gap-10">
+    <header class="border-b border-border/40 pb-8">
+      <h1 id="posts-heading" class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+        Latest Updates
+      </h1>
+      <p class="mt-4 text-lg text-muted-foreground">Thoughts on Software Engineering.</p>
+
+      <nav aria-label="Filter posts by tag" class="mt-8 flex flex-wrap gap-2">
+        <a
+          hlmBtn
+          size="sm"
+          [variant]="activeTag() ? 'secondary' : 'default'"
+          routerLink="/posts"
+          [attr.aria-current]="activeTag() ? null : 'page'"
+          class="h-7 text-[0.8rem]"
+        >
+          All
+        </a>
+        @for (tag of tags; track tag) {
+          <a
+            hlmBtn
+            size="sm"
+            [variant]="activeTag() === tag ? 'default' : 'secondary'"
+            routerLink="/posts"
+            [queryParams]="{tag}"
+            [attr.aria-current]="activeTag() === tag ? 'page' : null"
+            class="h-7 text-[0.8rem]"
+          >
+            {{ tag }}
+          </a>
+        }
+      </nav>
+    </header>
+
+    <div class="flex flex-col gap-10">
+      @for (post of posts(); track post.slug) {
+        <div class="animate-in fade-in slide-in-from-bottom-4 duration-250">
+          <app-blog-card [post]="post" />
+        </div>
+      } @empty {
+        <p class="text-muted-foreground">No articles with this tag yet.</p>
+      }
+    </div>
+  </div>
+</section>

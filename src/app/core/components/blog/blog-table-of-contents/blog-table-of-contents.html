@@ -1,26 +1,21 @@
 @if (items().length > 0) {
-  <details class="mb-8 rounded-xl border border-border bg-card p-4" open>
-    <summary class="cursor-pointer text-sm font-medium text-foreground">
-      Table of Contents
-    </summary>
-
-    <nav class="mt-4" aria-label="Table of contents">
-      <ol class="space-y-2 text-sm">
+  <aside class="flex flex-row items-stretch" aria-labelledby="toc-heading">
+    <div class="mr-4 w-px bg-border"></div>
+    <div class="flex flex-col gap-2 pb-4">
+      <h3 id="toc-heading" class="mb-4 text-sm font-semibold text-foreground">Table of Contents</h3>
+      <nav class="flex flex-col gap-2 text-sm text-muted-foreground" aria-label="Table of contents">
         @for (item of items(); track item.id) {
-          <li
-            [class.ml-4]="item.level === 3"
-            [class.ml-8]="item.level === 4"
+          <a
+            class="text-xs font-medium transition-colors hover:text-brand"
+            [class.pl-3]="item.level === 3"
+            [class.pl-6]="item.level === 4"
+            [href]="'#' + item.id"
+            (click)="scrollToSection($event, item.id)"
           >
-            <a
-              class="text-muted-foreground hover:text-foreground hover:underline"
-              [href]="'#' + item.id"
-              (click)="scrollToSection($event, item.id)"
-            >
-              {{ item.label }}
-            </a>
-          </li>
+            {{ item.label }}
+          </a>
         }
-      </ol>
-    </nav>
-  </details>
+      </nav>
+    </div>
+  </aside>
 }

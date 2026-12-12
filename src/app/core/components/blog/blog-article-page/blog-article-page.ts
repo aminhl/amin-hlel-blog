@@ -5,6 +5,7 @@ import {buildTableOfContents} from '../../../services/blog-toc';
 import {BlogHeader} from '../blog-header/blog-header';
 import {BlogTableOfContents} from '../blog-table-of-contents/blog-table-of-contents';
 import {BlogContentRenderer} from '../blog-content-renderer/blog-content-renderer';
+import {ReadingProgress} from '../reading-progress/reading-progress';
 
 @Component({
   selector: 'app-blog-article-page',
@@ -12,6 +13,7 @@ import {BlogContentRenderer} from '../blog-content-renderer/blog-content-rendere
     BlogHeader,
     BlogTableOfContents,
     BlogContentRenderer,
+    ReadingProgress,
     RouterLink
   ],
   templateUrl: './blog-article-page.html',
