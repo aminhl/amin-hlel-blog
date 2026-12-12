@@ -1,17 +1,99 @@
-<div class="flex items-center justify-center">
-  <header class="p-6 sm:p-8 md:p-10" role="banner">
-    <div class="flex items-center justify-between flex-wrap gap-3 mb-4 sm:mb-6 md:mb-8">
-      <a class="text-2xl sm:text-3xl font-medium text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-100" routerLink="/" aria-label="Amin Hlel's Blog | Backend Engineering">Amin Hlel's Blog | Backend Engineering</a>
-      <app-theme-toggler></app-theme-toggler>
-    </div>
-    <nav aria-label="Main navigation">
-      <ul class="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <li><a routerLink="/posts" class="font-medium text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-100">Posts</a></li>
-        <li><a routerLink="/search" class="font-medium text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-100">Search</a></li>
-        <li><a routerLink="/categories" class="font-medium text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-100">Categories</a></li>
-        <li><a routerLink="/contributions" class="font-medium text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-100">Contributions</a></li>
-      </ul>
-    </nav>
-  </header>
+<header
+  class="sticky top-0 z-40 w-full border-b border-border/60 bg-background/75 backdrop-blur supports-[backdrop-filter]:bg-background/60"
+>
+  <div class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+    <a
+      routerLink="/"
+      class="font-mono text-base font-medium text-foreground transition-colors hover:text-brand"
+      [attr.aria-label]="profile.name + ' — home'"
+    >
+      <span class="text-brand">~</span>/{{ profile.shortName }}
+    </a>
 
-</div>
+    <div class="flex items-center gap-1">
+      <nav aria-label="Main navigation" class="hidden md:block">
+        <ul class="flex items-center gap-1">
+          @for (link of links; track link.label) {
+            <li>
+              <a
+                [routerLink]="link.path"
+                [fragment]="link.fragment"
+                routerLinkActive="text-foreground after:scale-x-100"
+                [routerLinkActiveOptions]="{exact: link.path === '/' && !link.fragment}"
+                class="relative rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-brand after:transition-transform after:duration-300 after:ease-out hover:text-foreground hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none"
+              >
+                {{ link.label }}
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+      <span class="mx-2 hidden h-5 w-px bg-border md:block" aria-hidden="true"></span>
+
+      <div class="hidden items-center gap-1 sm:flex">
+        @for (social of profile.socials; track social.label) {
+          <a
+            hlmBtn
+            size="icon"
+            variant="ghost"
+            [href]="social.href"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="social.label"
+          >
+            <ng-icon hlm size="sm" [name]="social.icon" aria-hidden="true" />
+          </a>
+        }
+      </div>
+
+      <app-theme-toggler />
+
+      <button
+        type="button"
+        hlmBtn
+        size="icon"
+        variant="ghost"
+        class="md:hidden"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="mobile-menu"
+        [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+      >
+        <ng-icon hlm size="sm" [name]="menuOpen() ? 'lucideX' : 'lucideMenu'" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+
+  @if (menuOpen()) {
+    <nav id="mobile-menu" aria-label="Mobile navigation" class="border-t border-border/60 md:hidden">
+      <ul class="mx-auto flex max-w-6xl flex-col px-4 py-2 sm:px-6">
+        @for (link of links; track link.label) {
+          <li>
+            <a
+              [routerLink]="link.path"
+              [fragment]="link.fragment"
+              class="block rounded-md px-2 py-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {{ link.label }}
+            </a>
+          </li>
+        }
+      </ul>
+      <div class="mx-auto flex max-w-6xl items-center gap-1 px-4 pb-3 sm:hidden">
+        @for (social of profile.socials; track social.label) {
+          <a
+            hlmBtn
+            size="icon"
+            variant="ghost"
+            [href]="social.href"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="social.label"
+          >
+            <ng-icon hlm size="sm" [name]="social.icon" aria-hidden="true" />
+          </a>
+        }
+      </div>
+    </nav>
+  }
+</header>
