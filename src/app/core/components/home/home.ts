@@ -13,8 +13,8 @@ import {BLOG_POSTS} from '../../services/blog-posts';
   styleUrl: './home.css',
 })
 export class Home {
-  /** Three most recent posts */
+  /** Six most recent posts */
   protected readonly posts = [...BLOG_POSTS]
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-    .slice(0, 3);
+    .slice(0, 6);
 }
