@@ -2,10 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Amin Hlel's Blog | Backend engineering</title>
+  <title>Amin Hlel | Backend Software Engineer</title>
+  <meta name="description" content="Amin Hlel, backend software engineer. Projects, experience and articles on system design, databases and distributed systems.">
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="hannibal.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    // Dark by default; apply before Angular boots to avoid a theme flash.
+    try {
+      if (localStorage.getItem('theme') !== 'light') document.documentElement.classList.add('dark');
+    } catch (e) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
 </head>
 <body>
   <app-root></app-root>

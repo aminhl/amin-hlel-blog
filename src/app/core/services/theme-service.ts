@@ -43,7 +43,8 @@ export class ThemeService {
     // if we are in the browser we know we have access to localstorage
     if (isPlatformBrowser(this._platformId)) {
       // we load the appropriate value from the localStorage into our _theme$ replaysubject
-      this._theme$.next(localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
+      // dark is the default; only an explicit 'light' choice switches it off
+      this._theme$.next(localStorage.getItem('theme') === 'light' ? 'light' : 'dark');
     }
   }
   // C.2 Subscribe to theme changes until the service is destroyed
@@ -65,7 +66,7 @@ export class ThemeService {
 
   // D. Expose a public function that allows us to change the theme from anywhere in our application
   public toggleDarkMode(): void {
-    const newTheme = localStorage.getItem('theme') === 'dark' ? 'light' : 'dark';
+    const newTheme = localStorage.getItem('theme') === 'light' ? 'dark' : 'light';
     localStorage.setItem('theme', newTheme);
     this._theme$.next(newTheme);
   }
