@@ -1,59 +1,58 @@
-# Aminhlel
+# Amin Hlel — Personal Site & Blog
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.8.
+My personal website: a short intro, the tech I work with, and a blog where I write about backend engineering, system design, databases and networking.
 
-## Development server
+## Tech stack
 
-To start a local development server, run:
+- [Angular 21](https://angular.dev) (standalone components, signals)
+- [Tailwind CSS 4](https://tailwindcss.com) + [spartan/ui](https://spartan.ng)
+- [ng-icons](https://ng-icons.github.io/ng-icons) (Lucide, Remix, Simple Icons)
+- [Vitest](https://vitest.dev) for unit tests
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Getting started
 
 ```bash
-ng generate component component-name
+npm install
+npm start        # http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+| Command         | Description                        |
+| --------------- | ---------------------------------- |
+| `npm start`     | Run the dev server with live reload |
+| `npm run build` | Production build into `dist/`      |
+| `npm test`      | Run unit tests                     |
 
-```bash
-ng generate --help
+## Project structure
+
+```
+src/app/
+├── core/
+│   ├── components/      # pages: home, blog list, article, home sections
+│   ├── data/            # profile, socials and tech stack (portfolio.ts)
+│   ├── models/          # Blog and Portfolio types
+│   └── services/        # blog posts (blog-posts.ts), theme
+└── shared/components/   # navbar, footer, theme toggle
+public/images/blog/      # post covers and diagrams (SVG)
 ```
 
-## Building
+## Editing content
 
-To build the project run:
+- **Profile, socials, tech stack** → `src/app/core/data/portfolio.ts`
+- **Blog posts** → `src/app/core/services/blog-posts.ts`
 
-```bash
-ng build
-```
+Each post is a list of content blocks:
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+| Block       | Use for                                       |
+| ----------- | --------------------------------------------- |
+| `heading`   | Section titles (`h2`–`h4`, feed the table of contents) |
+| `paragraph` | Body text                                     |
+| `list`      | Ordered or unordered lists                    |
+| `steps`     | Numbered "how it works" sequences             |
+| `table`     | Comparisons                                   |
+| `code`      | Code or flow snippets                         |
+| `image`     | Diagrams with a caption                       |
+| `callout`   | `info`, `warning`, `success` or `danger` notes |
+| `quote`     | Key takeaways                                 |
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Text in paragraphs, lists, tables, steps and callouts supports inline markup:
+`` `code` ``, `**bold**` and `[link](/posts/some-post)`.
