@@ -33,14 +33,17 @@ export interface BlogTableOfContentsItem {
 
 export type BlogHeadingLevel = 2 | 3 | 4;
 
-export type BlogContentBlock = | BlogHeadingBlock
+export type BlogContentBlock =
+  | BlogHeadingBlock
   | BlogParagraphBlock
   | BlogImageBlock
   | BlogListBlock
   | BlogQuoteBlock
   | BlogCodeBlock
   | BlogCalloutBlock
-  | BlogDividerBlock;
+  | BlogDividerBlock
+  | BlogTableBlock
+  | BlogStepsBlock;
 
 export interface BlogHeadingBlock {
   type: 'heading';
@@ -93,4 +96,27 @@ export interface BlogDividerBlock {
   type: 'divider';
 }
 
+/**
+ * Comparison table. Cells support inline markup (`code`, **bold**, [link](url)).
+ * The first column is styled as a row label unless `rowLabels` is false.
+ */
+export interface BlogTableBlock {
+  type: 'table';
+  headers: string[];
+  rows: string[][];
+  caption?: string;
+  rowLabels?: boolean;
+}
 
+/** Numbered sequence (how something works, step by step). */
+export interface BlogStepsBlock {
+  type: 'steps';
+  items: BlogStep[];
+}
+
+export interface BlogStep {
+  title: string;
+  text?: string;
+  /** Optional short snippet shown under the step */
+  code?: string;
+}

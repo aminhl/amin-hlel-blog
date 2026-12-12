@@ -1,11 +1,11 @@
-<section class="space-y-6 text-base leading-8 text-foreground">
+<section class="space-y-5 text-base leading-7 text-foreground/80 sm:text-[1.0625rem] sm:leading-8">
   @for (block of content(); track $index) {
     @switch (block.type) {
       @case ('heading') {
         @if (block.level === 2) {
           <h2
             [id]="block.id"
-            class="group scroll-mt-24 pt-4 text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+            class="group scroll-mt-24 pt-6 text-2xl font-bold tracking-tight text-foreground"
           >
             {{ block.text }}
             <a
@@ -19,7 +19,7 @@
         } @else if (block.level === 3) {
           <h3
             [id]="block.id"
-            class="group scroll-mt-24 pt-2 text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
+            class="group scroll-mt-24 pt-4 text-xl font-semibold tracking-tight text-foreground"
           >
             {{ block.text }}
             <a
@@ -48,9 +48,7 @@
       }
 
       @case ('paragraph') {
-        <p class="text-muted-foreground">
-          {{ block.text }}
-        </p>
+        <p><app-inline-text [text]="block.text" /></p>
       }
 
       @case ('image') {
@@ -75,62 +73,125 @@
 
       @case ('list') {
         @if (block.ordered) {
-          <ol class="ml-6 list-decimal space-y-2 text-muted-foreground">
-            @for (item of block.items; track item) {
-              <li>{{ item }}</li>
+          <ol class="ml-6 list-decimal space-y-2 marker:text-muted-foreground">
+            @for (item of block.items; track $index) {
+              <li class="pl-1"><app-inline-text [text]="item" /></li>
             }
           </ol>
         } @else {
-          <ul class="ml-6 list-disc space-y-2 text-muted-foreground">
-            @for (item of block.items; track item) {
-              <li>{{ item }}</li>
+          <ul class="ml-6 list-disc space-y-2 marker:text-muted-foreground">
+            @for (item of block.items; track $index) {
+              <li class="pl-1"><app-inline-text [text]="item" /></li>
             }
           </ul>
         }
       }
 
       @case ('quote') {
-        <blockquote class="border-l-4 border-border pl-4 italic text-muted-foreground">
-          <p>{{ block.text }}</p>
-
+        <figure class="my-8 rounded-r-lg border-l-[3px] border-brand bg-muted/70 px-5 py-5 sm:px-6">
+          <blockquote class="text-lg font-medium leading-8 tracking-tight text-foreground">
+            <p><app-inline-text [text]="block.text" /></p>
+          </blockquote>
           @if (block.cite) {
-            <cite class="mt-2 block text-sm not-italic">
-              — {{ block.cite }}
-            </cite>
+            <figcaption class="mt-3 text-sm text-muted-foreground">— {{ block.cite }}</figcaption>
           }
-        </blockquote>
+        </figure>
       }
 
       @case ('code') {
-        <figure class="overflow-hidden rounded-xl border border-border bg-card">
+        <figure class="overflow-hidden rounded-lg border border-border">
           @if (block.filename) {
-            <figcaption class="border-b border-border px-4 py-2 text-sm text-muted-foreground">
+            <figcaption class="border-b border-white/10 bg-[#24292e] px-4 py-2 font-mono text-xs text-[#e1e4e8]/70">
               {{ block.filename }}
             </figcaption>
           }
 
-          <pre class="overflow-x-auto bg-neutral-950 p-4 text-sm leading-7 text-neutral-100"><code>{{ block.code }}</code></pre>
+          <pre class="overflow-x-auto bg-[#24292e] p-4 font-mono text-sm leading-6 text-[#e1e4e8]"><code>{{ block.code }}</code></pre>
         </figure>
       }
 
       @case ('callout') {
         <aside
-          class="rounded-xl border bg-card p-4"
-          [class.border-blue-500]="block.variant === 'info'"
-          [class.border-yellow-500]="block.variant === 'warning'"
-          [class.border-green-500]="block.variant === 'success'"
-          [class.border-red-500]="block.variant === 'danger'"
+          class="callout flex gap-3 rounded-lg border px-4 py-4 sm:px-5"
+          [attr.data-variant]="block.variant"
+          [attr.aria-label]="block.title ?? block.variant"
         >
-          @if (block.title) {
-            <p class="font-medium text-foreground">
-              {{ block.title }}
-            </p>
-          }
-
-          <p class="mt-1 text-sm leading-6 text-muted-foreground">
-            {{ block.text }}
-          </p>
+          <ng-icon hlm size="sm" class="callout-icon mt-1 shrink-0" [name]="calloutIcons[block.variant]" aria-hidden="true" />
+          <div class="min-w-0">
+            @if (block.title) {
+              <p class="font-semibold leading-7 text-foreground">{{ block.title }}</p>
+            }
+            <p class="text-[0.95rem] leading-7 text-foreground/80"><app-inline-text [text]="block.text" /></p>
+          </div>
         </aside>
+      }
+
+      @case ('table') {
+        <figure class="my-2">
+          <div class="overflow-x-auto rounded-lg border border-border">
+            <table class="w-full min-w-[34rem] border-collapse text-left text-[0.95rem] leading-6">
+              <thead class="bg-muted/70">
+                <tr>
+                  @for (header of block.headers; track $index) {
+                    <th scope="col" class="px-4 py-3 text-sm font-semibold text-foreground">
+                      <app-inline-text [text]="header" />
+                    </th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of block.rows; track $index) {
+                  <tr class="border-t border-border align-top">
+                    @for (cell of row; track $index; let first = $first) {
+                      @if (first && block.rowLabels !== false) {
+                        <th scope="row" class="px-4 py-3 font-medium text-foreground">
+                          <app-inline-text [text]="cell" />
+                        </th>
+                      } @else {
+                        <td class="px-4 py-3"><app-inline-text [text]="cell" /></td>
+                      }
+                    }
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          @if (block.caption) {
+            <figcaption class="mt-2 text-center text-sm text-muted-foreground">{{ block.caption }}</figcaption>
+          }
+        </figure>
+      }
+
+      @case ('steps') {
+        <ol class="my-2">
+          @for (step of block.items; track $index; let i = $index; let last = $last) {
+            <li class="flex gap-4">
+              <div class="flex flex-col items-center" aria-hidden="true">
+                <span
+                  class="flex size-7 shrink-0 items-center justify-center rounded-full border border-brand/40 bg-brand/10 font-mono text-xs font-semibold text-brand"
+                >
+                  {{ i + 1 }}
+                </span>
+                @if (!last) {
+                  <span class="my-1 w-px flex-1 bg-border"></span>
+                }
+              </div>
+              <div class="min-w-0 flex-1" [class.pb-6]="!last">
+                <p class="font-semibold leading-7 text-foreground">
+                  <span class="sr-only">Step {{ i + 1 }}: </span><app-inline-text [text]="step.title" />
+                </p>
+                @if (step.text) {
+                  <p class="mt-1"><app-inline-text [text]="step.text" /></p>
+                }
+                @if (step.code) {
+                  <pre
+                    class="mt-3 overflow-x-auto rounded-lg bg-[#24292e] px-4 py-3 font-mono text-sm leading-6 text-[#e1e4e8]"
+                  ><code>{{ step.code }}</code></pre>
+                }
+              </div>
+            </li>
+          }
+        </ol>
       }
     }
   }
