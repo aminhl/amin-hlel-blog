@@ -1,0 +1,42 @@
+/*
+ * Callout tones: a soft tint + matching border and icon, tuned to sit on the
+ * warm paper palette. Each tone is set once and adapted for dark mode.
+ */
+.callout {
+  --tone: oklch(0.55 0.11 240);
+  background: color-mix(in oklab, var(--tone) 7%, var(--card));
+  border-color: color-mix(in oklab, var(--tone) 28%, var(--border));
+}
+
+.callout[data-variant='warning'] {
+  --tone: oklch(0.62 0.13 70);
+}
+
+.callout[data-variant='success'] {
+  --tone: oklch(0.55 0.12 150);
+}
+
+.callout[data-variant='danger'] {
+  --tone: oklch(0.55 0.18 25);
+}
+
+.callout-icon {
+  color: var(--tone);
+}
+
+:host-context(.dark) .callout {
+  --tone: oklch(0.75 0.1 240);
+  background: color-mix(in oklab, var(--tone) 9%, var(--card));
+}
+
+:host-context(.dark) .callout[data-variant='warning'] {
+  --tone: oklch(0.8 0.12 80);
+}
+
+:host-context(.dark) .callout[data-variant='success'] {
+  --tone: oklch(0.76 0.12 150);
+}
+
+:host-context(.dark) .callout[data-variant='danger'] {
+  --tone: oklch(0.72 0.15 25);
+}

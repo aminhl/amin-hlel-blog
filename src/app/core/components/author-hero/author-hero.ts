@@ -1,28 +1,29 @@
-import { Component } from '@angular/core';
-import {AsyncPipe} from '@angular/common';
+import {Component} from '@angular/core';
+import {RouterLink} from '@angular/router';
+import {NgIcon, provideIcons} from '@ng-icons/core';
+import {lucideArrowRight, lucideDownload, lucideMail, lucideMapPin} from '@ng-icons/lucide';
+import {remixGithubLine, remixLinkedinFill, remixTwitterXFill} from '@ng-icons/remixicon';
 import {HlmButton} from '@spartan-ng/helm/button';
 import {HlmIcon} from '@spartan-ng/helm/icon';
-import {NgIcon, provideIcons} from '@ng-icons/core';
-import {radixEnvelopeClosed} from '@ng-icons/radix-icons';
-import {
-  remixFacebookFill,
-  remixGithubLine,
-  remixLinkedinFill,
-  remixRssFill,
-  remixTwitterXFill
-} from '@ng-icons/remixicon';
+import {PROFILE} from '../../data/portfolio';
 
 @Component({
   selector: 'app-author-hero',
-  imports: [
-    HlmButton,
-    HlmIcon,
-    NgIcon
-  ],
+  imports: [RouterLink, HlmButton, HlmIcon, NgIcon],
   providers: [
-    provideIcons({radixEnvelopeClosed, remixGithubLine, remixTwitterXFill, remixFacebookFill, remixLinkedinFill, remixRssFill})
+    provideIcons({
+      lucideArrowRight,
+      lucideDownload,
+      lucideMail,
+      lucideMapPin,
+      remixGithubLine,
+      remixLinkedinFill,
+      remixTwitterXFill,
+    }),
   ],
   templateUrl: './author-hero.html',
   styleUrl: './author-hero.css',
 })
-export class AuthorHero {}
+export class AuthorHero {
+  protected readonly profile = PROFILE;
+}

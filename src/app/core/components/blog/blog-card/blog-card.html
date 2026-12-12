@@ -1,51 +1,57 @@
-<a
-  [routerLink]="['/blog', post().slug]"
-  class="relative flex w-full flex-col rounded-xl border-2 border-border bg-card p-4 text-card-foreground shadow-sm no-underline transition-[box-shadow,colors] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:p-6"
+<article
+  class="group/card flex h-full flex-col gap-4 overflow-hidden rounded-xl bg-card pt-4 text-sm text-card-foreground ring-1 ring-foreground/10 transition-shadow hover:shadow-lg"
   [attr.aria-labelledby]="'blog-post-' + post().slug + '-title'"
-  [attr.aria-describedby]="'blog-post-' + post().slug + '-excerpt'"
 >
-  <article class="flex w-full flex-col items-stretch gap-3">
-    <header>
-      <h3
-        [id]="'blog-post-' + post().slug + '-title'"
-        class="text-lg font-medium text-foreground md:text-xl"
+  <header class="grid gap-1 px-4">
+    <h2 [id]="'blog-post-' + post().slug + '-title'" class="text-xl font-bold tracking-tight">
+      <a
+        [routerLink]="['/posts', post().slug]"
+        class="rounded-md hover:underline focus:outline-none focus:ring-2 focus:ring-ring"
       >
         {{ post().title }}
-      </h3>
-    </header>
+      </a>
+    </h2>
+    <p class="text-sm text-muted-foreground">
+      <time [attr.datetime]="post().publishedAt">{{ post().publishedAt | date: 'MMMM d, y' }}</time>
+    </p>
+  </header>
 
-    <p
-      [id]="'blog-post-' + post().slug + '-excerpt'"
-      class="line-clamp-3 text-sm leading-6 text-muted-foreground md:text-base"
-    >
+  <div class="flex-1 px-4">
+    <p class="line-clamp-3 leading-relaxed text-muted-foreground">
       {{ post().description }}
     </p>
+  </div>
 
+  <footer
+    class="mt-auto flex flex-col items-start justify-between gap-4 rounded-b-xl border-t bg-muted/50 p-4 sm:flex-row sm:items-center"
+  >
     @if (post().tags.length > 0) {
       <ul class="flex flex-wrap gap-2" aria-label="Article tags">
         @for (tag of post().tags; track tag) {
-          <li class="rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground">
+          <li
+            class="inline-flex h-5 items-center whitespace-nowrap rounded-full border border-border px-2 py-0.5 text-xs text-foreground"
+          >
             {{ tag }}
           </li>
         }
       </ul>
     }
 
-    <footer class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-light text-muted-foreground sm:font-medium">
-      <time [attr.datetime]="post().publishedAt">
-        {{ post().publishedAt }}
-      </time>
-
-      <span aria-hidden="true">·</span>
-
-      <span>
-        <span class="sr-only">Reading time: </span>
-        {{ post().readingTime }}
-      </span>
-
-      <span aria-hidden="true">·</span>
-
-      <span>{{ post().author.name }}</span>
-    </footer>
-  </article>
-</a>
+    <a
+      hlmBtn
+      size="sm"
+      [routerLink]="['/posts', post().slug]"
+      class="group/read shrink-0"
+      [attr.aria-label]="'Read article: ' + post().title"
+    >
+      Read article
+      <ng-icon
+        hlm
+        size="sm"
+        name="lucideArrowRight"
+        class="transition-transform group-hover/read:translate-x-1"
+        aria-hidden="true"
+      />
+    </a>
+  </footer>
+</article>
