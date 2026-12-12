@@ -18,8 +18,7 @@
               <a
                 [routerLink]="link.path"
                 [fragment]="link.fragment"
-                routerLinkActive="text-foreground after:scale-x-100"
-                [routerLinkActiveOptions]="{exact: link.path === '/' && !link.fragment}"
+                [routerLinkActive]="link.fragment ? '' : 'text-foreground after:scale-x-100'"
                 class="relative rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-brand after:transition-transform after:duration-300 after:ease-out hover:text-foreground hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none"
               >
                 {{ link.label }}

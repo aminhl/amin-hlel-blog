@@ -13,7 +13,7 @@ export const PROFILE: Profile = {
     'Interested in database internals, networking protocols and distributed systems.',
   tagline:
     'I work on backend services day to day, and I enjoy learning how to make them more reliable, efficient and secure. This blog is where I write down what I learn along the way.',
-  location: 'Lyon, France',
+  location: 'France',
   email: 'amin.hlel.se@gmail.com',
   resumeUrl: undefined, // TODO: e.g. 'cv.pdf' placed in /public
   about: [

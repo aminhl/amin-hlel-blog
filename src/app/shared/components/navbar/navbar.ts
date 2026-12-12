@@ -28,8 +28,8 @@ export class Navbar {
   protected readonly menuOpen = signal(false);
 
   protected readonly links: NavLink[] = [
-    {label: 'Home', path: '/'},
     {label: 'Blog', path: '/posts'},
+    {label: 'Contact', path: '/', fragment: 'contact'},
   ];
 
   constructor() {
