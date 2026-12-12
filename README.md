@@ -38,7 +38,7 @@ public/images/blog/      # post covers and diagrams (SVG)
 ## Editing content
 
 - **Profile, socials, tech stack** → `src/app/core/data/portfolio.ts`
-- **Blog posts** → `src/app/core/services/blog-posts.ts`
+- **Blog posts** → `src/app/core/services/blog-posts.ts` (the *Database internals* series lives in `database-posts.ts`)
 
 Each post is a list of content blocks:
 

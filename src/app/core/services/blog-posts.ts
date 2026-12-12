@@ -1,4 +1,5 @@
 import { BlogPost } from '../models/Blog';
+import { DATABASE_POSTS } from './database-posts';
 
 export const BLOG_POSTS: BlogPost[] = [
   {
@@ -1185,7 +1186,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: 'Amin Hlel',
     },
-    publishedAt: '2026-12-12',
+    publishedAt: '2025-07-21',
     readingTime: '8 min',
     tags: ['Networking', 'System Design', 'Proxies', 'Load Balancing'],
     cover: {
@@ -1484,7 +1485,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: {
       name: 'Amin Hlel',
     },
-    publishedAt: '2026-12-12',
+    publishedAt: '2025-12-28',
     readingTime: '10 min',
     tags: ['Networking', 'System Design', 'Load Balancing', 'Proxies'],
     cover: {
@@ -1842,4 +1843,5 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  ...DATABASE_POSTS,
 ];
